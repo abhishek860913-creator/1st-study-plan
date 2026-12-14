@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SHERU Elite — ECE Planner</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1b16;--gold:#d4af37;--gold2:#f3dda0;--text:#f7f4ec;--muted:#aaa49a;--line:#393124;--green:#57c58a;--red:#e77b72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b2d10 0%,var(--bg) 48%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#splash{position:fixed;inset:0;z-index:10;background:#080808;display:grid;place-items:center;text-align:center;animation:fadeOut .7s ease 1.8s forwards}
+.splash-inner{animation:rise 1s ease both}.crown{font-size:54px;color:var(--gold);filter:drop-shadow(0 0 18px #d4af3766)}.splash-name{font-family:Georgia,serif;letter-spacing:.28em;color:var(--gold2);font-size:32px;margin:10px 0}.splash-tag{font-size:10px;letter-spacing:.22em;color:#a99a70}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+header{max-width:1100px;margin:auto;padding:22px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.brand-crown{font-size:28px;color:var(--gold)}.brand h1{font: bold 22px Georgia,serif;letter-spacing:.16em;color:var(--gold2);margin:0}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em}
+.header-actions{display:flex;gap:8px}.icon-btn,.btn{border:1px solid var(--line);background:#171510;color:var(--gold2);border-radius:12px;padding:9px 12px}.btn.primary{background:linear-gradient(135deg,#f0d98f,#b58a25);color:#171208;border:0;font-weight:700}.btn:active,.icon-btn:active{transform:scale(.98)}
+main{max-width:1100px;margin:auto;padding:10px 18px 110px}.hero{border:1px solid #6b5524;background:linear-gradient(120deg,#211b0d,#111 65%);border-radius:22px;padding:22px;position:relative;overflow:hidden}.hero:after{content:"♛";position:absolute;right:18px;top:-30px;font-size:150px;color:#d4af370e}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.2em;text-transform:uppercase}.hero h2{font:26px Georgia,serif;margin:6px 0}.hero p{color:var(--muted);margin:0}.date-line{color:var(--gold2);font-size:13px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:15px}.card{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+.card h3{margin:0 0 12px;font:18px Georgia,serif;color:var(--gold2)}.muted{color:var(--muted)}.big-number{font:34px Georgia,serif;color:var(--gold2)}.progress{height:8px;border-radius:20px;background:#302b20;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7420,#f1d98c);border-radius:20px;transition:width .3s}
+.quick{display:flex;flex-wrap:wrap;gap:8px}.task-row,.subject-row,.exam-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2b2924}.task-row:last-child,.subject-row:last-child,.exam-row:last-child{border:0}.pill{font-size:11px;border:1px solid #665323;color:var(--gold2);padding:3px 8px;border-radius:30px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0d0d0df2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:4px}
+nav button{flex:1;max-width:150px;background:none;border:0;color:var(--muted);padding:7px 3px;border-radius:12px;font-size:11px}nav button span{display:block;font-size:19px}nav button.active{background:#292211;color:var(--gold2)}
+.section{display:none}.section.active{display:block}.section-title{font:26px Georgia,serif;color:var(--gold2);margin:8px 0 14px}
+input,select{background:#0d0d0d;border:1px solid #514326;border-radius:10px;color:var(--text);padding:10px;min-width:0;width:100%}.form-row{display:flex;gap:8px;margin:10px 0}.form-row>*{flex:1}.small{font-size:12px}.empty{color:var(--muted);padding:10px 0}
+.timer{text-align:center;padding:18px}.timer-display{font:clamp(48px,12vw,76px) Georgia,serif;color:var(--gold2);letter-spacing:.04em;margin:10px}.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.subject-chip{font-size:12px;color:var(--gold2);background:#2a2314;border:1px solid #655021;padding:4px 8px;border-radius:20px}
+body.light{--bg:#f4f0e5;--panel:#fff;--text:#211d14;--muted:#716b60;--line:#d8c99f;background:#f4f0e5;color:var(--text)}body.light .card,body.light .hero{background:#fff}body.light input,body.light select{background:#faf8f1;color:#211d14}body.light nav{background:#fff}
+@media(max-width:700px){.span-8,.span-4,.span-6{grid-column:span 12}.hero h2{font-size:23px}header{padding-top:16px}.brand h1{font-size:19px}.header-actions .btn{padding:8px}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="splash-inner"><div class="crown">♛</div><div class="splash-name">SHERU</div><div class="splash-tag">DISCIPLINE • CONSISTENCY • EXCELLENCE</div></div></div>
+<header><div class="brand"><div class="brand-crown">♛</div><div><h1>SHERU ELITE</h1><small>ECE COMMAND CENTER</small></div></div><div class="header-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button></div></header>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><div class="eyebrow">Your personal study command center</div><h2 id="greeting">Welcome back.</h2><p>Small consistent efforts create exceptional results.</p><div class="date-line" id="todayDate"></div></div>
+ <div class="grid">
+  <div class="card span-8"><h3>Today's study progress</h3><div class="big-number" id="progressPct">0%</div><div class="progress"><i id="progressBar"></i></div><div class="muted small" id="progressText">0 of 0 tasks completed</div></div>
+  <div class="card span-4"><h3>Focus time today</h3><div class="big-number" id="focusToday">0m</div><div class="muted small">Tracked with focus timer</div></div>
+  <div class="card span-6"><h3>Today's targets</h3><div id="homeTasks" class="empty">No tasks added yet. Add your first target below.</div><div class="quick"><button class="btn primary" onclick="showSection('schedule')">＋ Add / manage tasks</button></div></div>
+  <div class="card span-6"><h3>Upcoming exams</h3><div id="homeExams" class="empty">Add an exam date to start your countdown.</div><button class="btn" onclick="showSection('subjects')">Manage exams</button></div>
+  <div class="card span-12"><h3>Quick actions</h3><div class="quick"><button class="btn" onclick="showSection('focus')">▶ Start focus</button><button class="btn" onclick="showSection('subjects')">▤ Subjects</button><button class="btn" onclick="showSection('analytics')">◫ Analytics</button></div></div>
+ </div>
+</section>
+<section id="schedule" class="section"><h2 class="section-title">Daily Schedule</h2><div class="card"><h3>Add a study task</h3><div class="form-row"><input id="taskInput" placeholder="e.g. Revise semiconductor notes"><select id="taskSubject"><option>Engineering Physics</option><option>Mathematics</option><option>Basic Electronics</option><option>Programming</option><option>Other</option></select></div><button class="btn primary" onclick="addTask()">Add task</button><div id="taskList" style="margin-top:12px"></div></div></section>
+<section id="subjects" class="section"><h2 class="section-title">Subjects & Exams</h2><div class="grid"><div class="card span-6"><h3>Subject manager</h3><div class="form-row"><input id="subjectInput" placeholder="Add subject name"></div><button class="btn primary" onclick="addSubject()">Add subject</button><div id="subjectList" style="margin-top:12px"></div></div><div class="card span-6"><h3>Exam countdown</h3><div class="form-row"><input id="examName" placeholder="Exam name"></div><div class="form-row"><input id="examDate" type="date"></div><button class="btn primary" onclick="addExam()">Save exam</button><div id="examList" style="margin-top:12px"></div></div></div></section>
+<section id="focus" class="section"><h2 class="section-title">Focus Mode</h2><div class="card timer"><div class="eyebrow">Pomodoro focus session</div><div class="timer-display" id="timerDisplay">25:00</div><div class="muted" id="timerLabel">Focus • 25 minutes</div><div class="timer-controls" style="margin:15px"><button class="btn primary" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn" onclick="resetTimer()">Reset</button><button class="btn" onclick="setBreak()">5 min break</button></div><div class="muted small">Keep your phone distraction-free and focus on one task at a time.</div></div></section>
+<section id="analytics" class="section"><h2 class="section-title">Study Analytics</h2><div class="grid"><div class="card span-6"><h3>Task completion</h3><div class="big-number" id="analyticsPct">0%</div><div class="muted small" id="analyticsTasks">0 completed tasks</div></div><div class="card span-6"><h3>Total focus time</h3><div class="big-number" id="focusTotal">0m</div><div class="muted small">Across completed focus sessions</div></div><div class="card span-12"><h3>Progress overview</h3><div id="analyticsBars"></div></div></div></section>
+</main>
+<nav><button class="active" data-page="home" onclick="showSection('home')"><span>⌂</span>Home</button><button data-page="schedule" onclick="showSection('schedule')"><span>▦</span>Schedule</button><button data-page="subjects" onclick="showSection('subjects')"><span>▤</span>Subjects</button><button data-page="focus" onclick="showSection('focus')"><span>◷</span>Focus</button><button data-page="analytics" onclick="showSection('analytics')"><span>◫</span>Progress</button></nav>
+<script>
+const KEY='sheruEliteECE_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{tasks:[],subjects:['Engineering Physics','Mathematics','Basic Electronics','Programming'],exams:[],focusMinutes:0,focusByDay:{}};
+let seconds=1500, timer=null, isBreak=false;
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showSection(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render();window.scrollTo(0,0)}
+function addTask(){let t=document.getElementById('taskInput').value.trim();if(!t)return;data.tasks.push({id:Date.now(),text:t,subject:document.getElementById('taskSubject').value,done:false,date:new Date().toISOString().slice(0,10)});document.getElementById('taskInput').value='';save()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save()}
+function removeTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);save()}
+function addSubject(){let s=document.getElementById('subjectInput').value.trim();if(s&&!data.subjects.includes(s)){data.subjects.push(s);document.getElementById('subjectInput').value='';save()}}
+function removeSubject(s){data.subjects=data.subjects.filter(x=>x!==s);save()}
+function addExam(){let n=document.getElementById('examName').value.trim(),d=document.getElementById('examDate').value;if(!n||!d)return;data.exams.push({id:Date.now(),name:n,date:d});document.getElementById('examName').value='';document.getElementById('examDate').value='';save()}
+function removeExam(id){data.exams=data.exams.filter(x=>x.id!==id);save()}
+function daysLeft(d){return Math.ceil((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/86400000)}
+function render(){let today=new Date().toISOString().slice(0,10), todays=data.tasks.filter(t=>t.date===today),done=todays.filter(t=>t.done).length,pct=todays.length?Math.round(done/todays.length*100):0;
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+let h=new Date().getHours();document.getElementById('greeting').textContent=(h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+' Ready to level up?';
+document.getElementById('progressPct').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent=`${done} of ${todays.length} tasks completed`;
+document.getElementById('focusToday').textContent=(data.focusByDay[today]||0)+'m';document.getElementById('focusTotal').textContent=data.focusMinutes+'m';document.getElementById('analyticsPct').textContent=pct+'%';document.getElementById('analyticsTasks').textContent=`${data.tasks.filter(t=>t.done).length} completed tasks`;
+let taskHtml=todays.map(t=>`<div class="task-row"><label><input style="width:auto" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"> ${esc(t.text)}</label><span class="subject-chip">${esc(t.subject)}</span></div>`).join('')||'<div class="empty">No tasks for today yet.</div>';
+document.getElementById('homeTasks').innerHTML=taskHtml;document.getElementById('taskList').innerHTML=data.tasks.slice().reverse().map(t=>`<div class="task-row"><label><input style="width:auto" type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"> ${esc(t.text)} <span class="muted small">· ${esc(t.subject)} · ${t.date}</span></label><button class="icon-btn" onclick="removeTask(${t.id})">×</button></div>`).join('')||'<div class="empty">No tasks added yet.</div>';
+let exams=data.exams.slice().sort((a,b)=>a.date.localeCompare(b.date));let exhtml=exams.map(e=>`<div class="exam-row"><div><b>${esc(e.name)}</b><div class="muted small">${e.date}</div></div><span class="pill">${daysLeft(e.date)<0?'Passed':daysLeft(e.date)===0?'Today':daysLeft(e.date)+' days left'}</span><button class="icon-btn" onclick="removeExam(${e.id})">×</button></div>`).join('')||'<div class="empty">No exams added yet.</div>';document.getElementById('examList').innerHTML=exhtml;document.getElementById('homeExams').innerHTML=exams.slice(0,2).map(e=>`<div class="exam-row"><b>${esc(e.name)}</b><span class="pill">${daysLeft(e.date)===0?'Today':daysLeft(e.date)+' days'}</span></div>`).join('')||'<div class="empty">Add an exam date to start your countdown.</div>';
+document.getElementById('subjectList').innerHTML=data.subjects.map(s=>`<div class="subject-row"><span>${esc(s)}</span><button class="icon-btn" onclick="removeSubject('${esc(s).replace(/'/g,"\\'")}')">×</button></div>`).join('')||'<div class="empty">Add your first subject.</div>';
+let total=data.tasks.length,completed=data.tasks.filter(t=>t.done).length;document.getElementById('analyticsBars').innerHTML=`<div class="muted small">Tasks completed: ${completed} / ${total}</div><div class="progress"><i style="width:${total?completed/total*100:0}%"></i></div><div class="muted small">Exams tracked: ${data.exams.length} · Subjects: ${data.subjects.length}</div>`;
+}
+function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function toggleTimer(){if(timer){clearInterval(timer);timer=null;document.getElementById('timerStart').textContent='Resume';return}document.getElementById('timerStart').textContent='Pause';timer=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(timer);timer=null;if(!isBreak){data.focusMinutes+=25;let d=new Date().toISOString().slice(0,10);data.focusByDay[d]=(data.focusByDay[d]||0)+25;save()}document.getElementById('timerStart').textContent='Start';document.getElementById('timerLabel').textContent=isBreak?'Break complete.':'Focus session complete. Great work!';seconds=isBreak?1500:300;isBreak=!isBreak;updateTimer()} ,1000)}
+function resetTimer(){clearInterval(timer);timer=null;isBreak=false;seconds=1500;document.getElementById('timerStart').textContent='Start';document.getElementById('timerLabel').textContent='Focus • 25 minutes';updateTimer()}
+function setBreak(){clearInterval(timer);timer=null;isBreak=true;seconds=300;document.getElementById('timerStart').textContent='Start break';document.getElementById('timerLabel').textContent='Break • 5 minutes';updateTimer()}
+document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('sheruTheme',document.body.classList.contains('light')?'light':'dark')};
+if(localStorage.getItem('sheruTheme')==='light')document.body.classList.add('light');
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();updateTimer();
+</script>
+</body></html>

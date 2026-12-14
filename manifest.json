@@ -1,0 +1,10 @@
+{
+  "name": "SHERU Elite ECE Planner",
+  "short_name": "SHERU Elite",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "description": "Royal ECE study planner with subjects, exam countdown, focus timer and analytics.",
+  "icons": []
+}
